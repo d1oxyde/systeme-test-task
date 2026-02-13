@@ -11,6 +11,7 @@ services:
             - .:/app:rw
         environment:
             - APP_ENV=dev
+            - DATABASE_URL=postgresql://app:app@postgres:5432/app?serverVersion=18&charset=utf8
         depends_on:
             postgres:
                 condition: service_healthy
