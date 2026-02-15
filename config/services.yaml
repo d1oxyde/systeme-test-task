@@ -14,6 +14,10 @@ services:
             string $environment: '%kernel.environment%'
             bool $isDebug: '%kernel.debug%'
 
+    _instanceof:
+        App\Service\Payment\PaymentProcessorInterface:
+            tags: [ 'app.payment_processor' ]
+
     # makes classes in src/ available to be used as services
     # this creates a service per class whose id is the fully-qualified class name
     App\:
@@ -29,3 +33,11 @@ services:
     App\Controller\:
         resource: '../src/Controller/'
         tags: [ 'controller.service_arguments' ]
+
+    Systemeio\TestForCandidates\PaymentProcessor\PaypalPaymentProcessor: ~
+    Systemeio\TestForCandidates\PaymentProcessor\StripePaymentProcessor: ~
+
+    Money\Currencies\ISOCurrencies: ~
+    Money\Formatter\DecimalMoneyFormatter:
+        arguments:
+            $currencies: '@Money\Currencies\ISOCurrencies'

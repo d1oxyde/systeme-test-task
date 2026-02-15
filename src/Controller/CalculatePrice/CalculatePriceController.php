@@ -9,11 +9,9 @@ use App\UseCase\CalculatePrice\CalculatePriceUseCase;
 use App\UseCase\CalculatePrice\Exception\CouponNotFoundException;
 use App\UseCase\CalculatePrice\Exception\ProductNotFoundException;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[AsController]
 #[Route('/calculate-price', methods: ['POST'])]
 readonly class CalculatePriceController
 {

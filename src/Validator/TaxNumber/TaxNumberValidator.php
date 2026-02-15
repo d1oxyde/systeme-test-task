@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Validator\TaxNumber;
 
+use App\Service\Price\TaxNumber as PriceTaxNumber;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Webmozart\Assert\InvalidArgumentException;
@@ -21,7 +22,7 @@ class TaxNumberValidator extends ConstraintValidator
         }
 
         try {
-            new TaxNumber($value);
+            new PriceTaxNumber($value);
         } catch (InvalidArgumentException) {
             $this->context->buildViolation($constraint->message)->addViolation();
         }
