@@ -37,7 +37,7 @@ readonly class PriceCalculator
 
     private function applyTax(Money $price, TaxNumber $taxNumber): Money
     {
-        $rate = $this->taxRateProvider->forCountry($taxNumber->country());
+        $rate = $this->taxRateProvider->forCountry($taxNumber->country);
         $tax = $price->multiply($rate)->divide(100);
 
         return $price->add($tax);

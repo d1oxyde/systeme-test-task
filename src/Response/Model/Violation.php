@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Response\Model;
+
+readonly class Violation
+{
+    public function __construct(
+        public string $field,
+        public string $message,
+    ) {
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'field' => $this->field,
+            'message' => $this->message,
+        ];
+    }
+}

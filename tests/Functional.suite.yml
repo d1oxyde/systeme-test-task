@@ -6,10 +6,19 @@
 actor: FunctionalTester
 modules:
     enabled:
-        - Asserts
-        - Symfony:
-              app_path: 'src'
-              environment: 'test'
-#        - Doctrine:
-#              depends: Symfony
-#              cleanup: true
+        -   Asserts: ~
+        -   Symfony:
+                app_path: 'src'
+                environment: 'test'
+        -   Doctrine:
+                depends: Symfony
+                cleanup: true
+        -   REST:
+                url: /
+                depends: Symfony
+
+        # Custom helpers
+        -   App\Tests\Support\Helper\ProductHelper:
+                depends: Doctrine
+        -   App\Tests\Support\Helper\CouponHelper:
+                depends: Doctrine

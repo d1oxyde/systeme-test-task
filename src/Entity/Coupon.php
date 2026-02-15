@@ -10,7 +10,7 @@ use Webmozart\Assert\Assert;
 #[ORM\Entity]
 class Coupon
 {
-    #[ORM\Id, ORM\GeneratedValue]
+    #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     private(set) ?int $id = null;
 
     public function __construct(

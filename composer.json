@@ -26,7 +26,11 @@
         "webmozart/assert": "^2.1"
     },
     "require-dev": {
-        "codeception/codeception": "^5.3"
+        "codeception/codeception": "^5.3",
+        "codeception/module-asserts": "^3.3",
+        "codeception/module-doctrine": "^3.3",
+        "codeception/module-rest": "^3.4",
+        "codeception/module-symfony": "^3.8"
     },
     "config": {
         "allow-plugins": {

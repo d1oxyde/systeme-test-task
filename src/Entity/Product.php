@@ -11,8 +11,8 @@ use Webmozart\Assert\Assert;
 #[ORM\Entity]
 class Product
 {
-    #[ORM\Id, ORM\GeneratedValue]
-    private(set) ?int $id = null;
+    #[ORM\Id, ORM\GeneratedValue, ORM\Column]
+    private(set) ?int $id;
 
     public function __construct(
         #[ORM\Column]

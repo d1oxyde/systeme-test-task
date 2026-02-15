@@ -17,7 +17,7 @@ readonly class TaxNumber
         'FR' => '/^FR[A-Z]{2}\d{9}$/',
     ];
 
-    private string $country;
+    private(set) string $country;
 
     public function __construct(string $value)
     {
@@ -25,10 +25,5 @@ readonly class TaxNumber
 
         Assert::keyExists(self::FORMAT_PATTERNS, $this->country, 'Unsupported country');
         Assert::regex($value, self::FORMAT_PATTERNS[$this->country], 'Invalid tax number format');
-    }
-
-    public function country(): string
-    {
-        return $this->country;
     }
 }
