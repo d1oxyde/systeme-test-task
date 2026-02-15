@@ -1,9 +1,12 @@
-FROM php:8.3-cli-alpine AS sio_test
-RUN apk add --no-cache git zip bash
+FROM php:8.5-cli-alpine AS sio_test
+RUN apk add --no-cache \
+    git \
+    zip \
+    bash \
+    postgresql-dev
 
 # Setup php extensions
-RUN apk add --no-cache postgresql-dev \
-    && docker-php-ext-install pdo_pgsql pdo_mysql
+RUN docker-php-ext-install pdo_pgsql bcmath
 
 ENV COMPOSER_CACHE_DIR=/tmp/composer-cache
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer

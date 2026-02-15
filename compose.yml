@@ -1,5 +1,5 @@
 services:
-    sio_test:
+    php:
         user: app
         build:
             context: .
