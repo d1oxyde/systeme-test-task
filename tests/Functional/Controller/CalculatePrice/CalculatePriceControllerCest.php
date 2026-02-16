@@ -57,7 +57,7 @@ class CalculatePriceControllerCest extends AbstractEndpointCest
 
         $I->seeResponseCodeIs(200);
         $I->assertJsonSuccessResponse([
-            'amount' => '10800',
+            'amount' => 108,
             'currency' => 'EUR',
         ]);
     }
@@ -75,7 +75,7 @@ class CalculatePriceControllerCest extends AbstractEndpointCest
 
         $I->seeResponseCodeIs(200);
         $I->assertJsonSuccessResponse([
-            'amount' => '12000',
+            'amount' => 120,
             'currency' => 'EUR',
         ]);
     }

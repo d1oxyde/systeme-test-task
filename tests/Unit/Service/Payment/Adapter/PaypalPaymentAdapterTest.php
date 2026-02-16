@@ -15,7 +15,7 @@ class PaypalPaymentAdapterTest extends TestCase
 {
     public function testGetTypeReturnsPaypal(): void
     {
-        $processor = $this->createMock(PaypalPaymentProcessor::class);
+        $processor = $this->createStub(PaypalPaymentProcessor::class);
 
         $adapter = new PaypalPaymentAdapter($processor);
 

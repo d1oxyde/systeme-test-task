@@ -8,6 +8,7 @@ use App\Response\Factory\ResponseFactory;
 use App\UseCase\CalculatePrice\CalculatePriceUseCase;
 use App\UseCase\CalculatePrice\Exception\CouponNotFoundException;
 use App\UseCase\CalculatePrice\Exception\ProductNotFoundException;
+use Money\Formatter\DecimalMoneyFormatter;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
@@ -18,6 +19,7 @@ readonly class CalculatePriceController
     public function __construct(
         private ResponseFactory $responseFactory,
         private CalculatePriceUseCase $calculatePriceUseCase,
+        private DecimalMoneyFormatter $decimalMoneyFormatter,
     ) {
     }
 
@@ -45,7 +47,7 @@ readonly class CalculatePriceController
 
         return $this->responseFactory->createSuccessResponse(
             [
-                'amount' => $price->getAmount(),
+                'amount' => (float) $this->decimalMoneyFormatter->format($price),
                 'currency' => $price->getCurrency()->getCode(),
             ],
             Response::HTTP_OK,

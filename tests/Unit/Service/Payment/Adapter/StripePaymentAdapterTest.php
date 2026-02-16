@@ -24,7 +24,7 @@ class StripePaymentAdapterTest extends TestCase
 
     public function testGetTypeReturnsStripe(): void
     {
-        $processor = $this->createMock(StripePaymentProcessor::class);
+        $processor = $this->createStub(StripePaymentProcessor::class);
 
         $adapter = new StripePaymentAdapter($processor, $this->formatter);
 

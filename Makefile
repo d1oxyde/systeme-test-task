@@ -35,6 +35,16 @@ console: ## Login in console.
 install: ## Install dependencies without running the whole application.
 	${DC_RUN} composer install
 	${DC_RUN} bin/console d:m:m -n
+	${DC_RUN} bin/console doctrine:fixtures:load -n
+
+test: ## Initialize and install tests
+	${DC_EXEC} sh -c "\
+		set -e; \
+		bin/console d:d:c --if-not-exists -e test; \
+		bin/console d:m:m -n -e test; \
+		bin/phpunit; \
+		vendor/bin/codecept run Functional \
+	"
 
 success-message:
 	@echo "You can now access the application at http://localhost:8337"
